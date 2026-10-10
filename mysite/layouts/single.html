@@ -1,0 +1,37 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<article class="article">
+  <div class="container container--narrow">
+    <header class="article__head">
+      <p class="article__eyebrow">
+        {{ if eq .Section "posts" }}博客{{ else }}页面{{ end }}
+      </p>
+      <h1 class="article__title">{{ .Title }}</h1>
+      {{ with .Description }}
+      <p class="article__desc">{{ . }}</p>
+      {{ end }}
+      <div class="article__meta">
+        {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format "2006-01-02" }}</time>
+        {{ end }}
+        {{ with .Params.tags }}
+        <span class="article__tags">
+          {{ range . }}<span class="tag">#{{ . }}</span>{{ end }}
+        </span>
+        {{ end }}
+      </div>
+    </header>
+
+    <div class="article__content">
+      {{ .Content }}
+    </div>
+
+    {{ if eq .Section "posts" }}
+    <footer class="article__footer">
+      <a href="{{ "posts" | relURL }}">← 返回博客列表</a>
+    </footer>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

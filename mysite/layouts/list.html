@@ -1,0 +1,38 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container container--narrow">
+    <header class="page-head">
+      <p class="page-head__eyebrow">博客</p>
+      <h1 class="page-head__title">{{ .Title }}</h1>
+      {{ with .Description }}
+      <p class="page-head__desc">{{ . }}</p>
+      {{ end }}
+    </header>
+
+    {{ if .Pages }}
+    <ul class="post-list">
+      {{ range .Pages.ByDate.Reverse }}
+      <li class="post-list__item">
+        <a class="post-list__link" href="{{ .RelPermalink }}">
+          <div class="post-list__main">
+            <h2 class="post-list__title">{{ .Title }}</h2>
+            <p class="post-list__excerpt">{{ .Description | default .Summary | truncate 100 }}</p>
+            <div class="post-list__meta">
+              <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format "2006-01-02" }}</time>
+              {{ with .Params.tags }}
+              <span class="post-list__tags">
+                {{ range . }}<span class="tag">#{{ . }}</span>{{ end }}
+              </span>
+              {{ end }}
+            </div>
+          </div>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p>还没有文章，敬请期待。</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,71 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container">
+    <p class="hero__eyebrow">{{ .Site.Params.subtitle }}</p>
+    <h1 class="hero__title">你好，我是 {{ .Site.Params.author }}。</h1>
+    <p class="hero__tagline">{{ .Site.Params.heroTagline }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ "posts" | relURL }}">读我的博客</a>
+      <a class="btn btn--ghost" href="{{ "about" | relURL }}">关于我</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">最新文章</h2>
+      <a class="section__more" href="{{ "posts" | relURL }}">查看全部 →</a>
+    </div>
+
+    {{ $posts := where .Site.RegularPages "Section" "eq" "posts" }}
+    {{ $posts = $posts | first (.Site.Params.recentPostsCount | default 4) }}
+    {{ if $posts }}
+    <ul class="post-card-list">
+      {{ range $posts }}
+      <li>
+        <article class="post-card">
+          <a class="post-card__link" href="{{ .RelPermalink }}">
+            <div class="post-card__body">
+              <h3 class="post-card__title">{{ .Title }}</h3>
+              <p class="post-card__excerpt">{{ .Description | default .Summary | truncate 80 }}</p>
+              <div class="post-card__meta">
+                <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format "2006-01-02" }}</time>
+                {{ with .Params.tags }}
+                <span class="post-card__tags">
+                  {{ range first 2 . }}<span class="tag">#{{ . }}</span>{{ end }}
+                </span>
+                {{ end }}
+              </div>
+            </div>
+          </a>
+        </article>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p>还没有文章，先去看看 <a href="{{ "about" | relURL }}">关于</a>。</p>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container split">
+    <div class="split__col">
+      <h2 class="section__title">关于这个网站</h2>
+      <p>这是一个用 Hugo 搭建的个人空间，记录我对工程、阅读与生活的思考。所有内容都是个人观点，欢迎来信讨论。</p>
+      <p><a href="{{ "about" | relURL }}">了解更多 →</a></p>
+    </div>
+    <div class="split__col">
+      <h2 class="section__title">联系</h2>
+      <p>如果你对这里的某些想法感兴趣，或者只是想打个招呼，欢迎联系我：</p>
+      <ul class="contact-list">
+        {{ with .Site.Params.email }}<li><a href="{{ . }}">邮箱</a></li>{{ end }}
+        {{ with .Site.Params.github }}<li><a href="{{ . }}" target="_blank" rel="noopener">GitHub</a></li>{{ end }}
+        {{ with .Site.Params.linkedin }}<li><a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a></li>{{ end }}
+        {{ with .Site.Params.twitter }}<li><a href="{{ . }}" target="_blank" rel="noopener">Twitter / X</a></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}

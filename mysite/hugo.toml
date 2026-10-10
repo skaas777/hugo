@@ -1,0 +1,43 @@
+baseURL = "https://example.com/"
+defaultContentLanguage = "zh-cn"
+title = "Jason"
+copyright = "© 2026 Jason. 保留所有权利."
+
+[params]
+  author = "Jason"
+  description = "Jason — 软件工程师。关注后端系统、构建工具与开发者体验。"
+  subtitle = "Software Engineer · Builder · Writer"
+  # Hero 区域的副标题
+  heroTagline = "关注后端系统、构建工具与开发者体验的软件工程师。用代码解决问题，用文字整理思考。"
+  # 社交链接（请替换为你的真实链接）
+  github = "https://github.com/your-username"
+  email = "mailto:your@email.com"
+  linkedin = "https://www.linkedin.com/in/your-name"
+  twitter = "https://twitter.com/your-handle"
+  # 主页显示的最新文章数量
+  recentPostsCount = 4
+
+[menus]
+  [[menus.main]]
+    name = "首页"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "博客"
+    pageRef = "/posts"
+    weight = 2
+  [[menus.main]]
+    name = "关于"
+    pageRef = "/about"
+    weight = 3
+
+[markup]
+  [markup.highlight]
+    lineNos = false
+    codeFences = true
+    noClasses = true
+    style = "github"
+  [markup.goldmark]
+    [markup.goldmark.parser]
+      [markup.goldmark.parser.attribute]
+        block = true
