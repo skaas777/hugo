@@ -60,7 +60,7 @@ jobs:
       - name: Install Mage
         run: go install github.com/magefile/mage@v1.15.0
       - name: Install gotmplfmt
-        run: go install github.com/gohugoio/gotmplfmt@latest
+        run: go install github.com/gohugoio/gotmplfmt@v0.4.1
       - name: Install docutils
         run: |
           pip install docutils Pygments
